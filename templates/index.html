@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saisie - Solveur Simplexe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Saisie du Problème Linéaire</h1>
+            <nav>
+                <a href="{{ url_for('accueil') }}">Accueil</a>
+                <a href="{{ url_for('index') }}" class="active">Saisie</a>
+            </nav>
+        </header>
+        
+        <main>
+            {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+            {% endif %}
+            
+            <form id="simplexForm" method="POST" action="{{ url_for('solve') }}">
+                <div class="form-section">
+                    <h2>Configuration du problème</h2>
+                    
+                    <div class="input-group">
+                        <label for="num_vars">Nombre de variables :</label>
+                        <input type="number" id="num_vars" name="num_vars" min="1" max="10" value="2" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="num_contraints">Nombre de contraintes :</label>
+                        <input type="number" id="num_contraints" name="num_contraints" min="1" max="10" value="2" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="objective">Type de problème :</label>
+                        <select name="objective" id="objective" required>
+                            <option value="max">Maximisation</option>
+                            <option value="min">Minimisation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Fonction objectif</h2>
+                    <div id="objective_coeffs" class="coefficients-grid">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Contraintes</h2>
+                    <div id="constraints" class="constraints-container">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Résoudre</button>
+            </form>
+        </main>
+    </div>
+
+    <script>
+        function generateForm() {
+            const numVars = parseInt(document.getElementById('num_vars').value);
+            const numConstraints = parseInt(document.getElementById('num_contraints').value);
+            
+            // Générer coefficients objectif
+            const objectiveDiv = document.getElementById('objective_coeffs');
+            objectiveDiv.innerHTML = '<h3>Coefficients :</h3><div class="coeff-grid">';
+            
+            for (let i = 0; i < numVars; i++) {
+                objectiveDiv.innerHTML += `
+                    <div class="coeff-item">
+                        <label for="c_${i}">x${i+1} :</label>
+                        <input type="number" step="any" name="c_${i}" value="1" required>
+                    </div>
+                `;
+            }
+            objectiveDiv.innerHTML += '</div>';
+            
+            // Générer contraintes
+            const constraintsDiv = document.getElementById('constraints');
+            constraintsDiv.innerHTML = '';
+            
+            for (let i = 0; i < numConstraints; i++) {
+                constraintsDiv.innerHTML += `
+                    <div class="constraint">
+                        <h3>Contrainte ${i+1}</h3>
+                        <div class="coeff-grid">
+                `;
+                
+                for (let j = 0; j < numVars; j++) {
+                    constraintsDiv.innerHTML += `
+                        <div class="coeff-item">
+                            <label for="A_${i}_${j}">x${j+1} :</label>
+                            <input type="number" step="any" name="A_${i}_${j}" value="1" required>
+                        </div>
+                    `;
+                }
+                
+                constraintsDiv.innerHTML += `
+                        </div>
+                        <div class="constraint-right">
+                            <span>≤</span>
+                            <input type="number" step="any" name="b_${i}" value="10" required>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Générer le formulaire au chargement
+        document.addEventListener('DOMContentLoaded', generateForm);
+        
+        // Regénérer quand les nombres changent
+        document.getElementById('num_vars').addEventListener('change', generateForm);
+        document.getElementById('num_contraints').addEventListener('change', generateForm);
+    </script>
+</body>
+</html>

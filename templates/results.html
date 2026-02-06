@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultats - Solveur Simplexe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Résultats du Simplexe</h1>
+            <nav>
+                <a href="{{ url_for('accueil') }}">Accueil</a>
+                <a href="{{ url_for('index') }}">Nouvelle résolution</a>
+            </nav>
+        </header>
+        
+        <main>
+            <div class="results-section">
+                <h2>Solution Optimale</h2>
+                <div class="optimal-solution">
+                    <p><strong>Valeur optimale :</strong> {{ "%.2f"|format(valeur_optimale) }}</p>
+                    <div class="variables">
+                        {% for var, value in solution.items() %}
+                        <p><strong>{{ var }} =</strong> {{ "%.2f"|format(value) }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <h2>Itérations du Simplexe</h2>
+                {% for iteration in iterations %}
+                <div class="iteration">
+                    <h3>Itération {{ loop.index }}</h3>
+                    <div class="tableau">
+                        <table>
+                            {% for row in iteration %}
+                            <tr>
+                                {% for cell in row %}
+                                <td>{{ "%.2f"|format(cell) }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="action-buttons">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Nouveau calcul</a>
+                <a href="{{ url_for('accueil') }}" class="btn btn-secondary">Retour à l'accueil</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

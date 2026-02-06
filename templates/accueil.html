@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Solveur Simplexe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Solveur d'Algorithme Simplexe</h1>
+            <p>Résolvez vos problèmes de programmation linéaire facilement</p>
+        </header>
+        
+        <main class="accueil-main">
+            <div class="welcome-card">
+                <h2>Bienvenue sur le Solveur Simplexe</h2>
+                <p>Cet outil vous permet de résoudre des problèmes d'optimisation linéaire en utilisant l'algorithme du simplexe.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <h3> Fonctionnalités</h3>
+                        <ul>
+                            <li>Résolution de problèmes de maximisation</li>
+                            <li>Affichage détaillé de chaque itération</li>
+                            <li>Interface intuitive et facile à utiliser</li>
+                            <li>Résultats clairs et compréhensibles</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature">
+                        <h3> Comment utiliser</h3>
+                        <ol>
+                            <li>Définissez le nombre de variables et contraintes</li>
+                            <li>Entrez les coefficients de la fonction objectif</li>
+                            <li>Saisissez les contraintes</li>
+                            <li>Visualisez les résultats détaillés</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Commencer la résolution</a>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 Solveur Simplexe. Tous droits réservés.</p>
+        </footer>
+    </div>
+</body>
+</html>
